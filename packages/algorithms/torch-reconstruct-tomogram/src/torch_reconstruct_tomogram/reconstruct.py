@@ -340,9 +340,10 @@ def reconstruct_tomogram(
         Preprocess the images with
         `torch_tilt_series.preprocess_tilt_series_images`: plane subtraction,
         a hard high-pass and central-crop normalization, with no low-pass.
-        Patches are reconstructed independently, so structure larger than a
-        patch would show up as a low-frequency field, strongest at the edges
-        of the tomogram; the high-pass removes it. Its cutoff `low` defaults to
+        Patches are reconstructed independently, so a patch can only hold
+        structure larger than itself as an offset or gradient, which
+        neighboring patches do not share; the high-pass removes that
+        structure. Its cutoff `low` defaults to
         one period per patch,
         `input_pixel_spacing / (sidelength * output_pixel_spacing)` cycles per
         input pixel.
